@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dayal Opticals | Women's Eyewear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap");
+
+        :root {
+            --brand-brown: #2d2d2d;
+            --soft-bg: #fdf9f4;
+            --sale-red: #ff3232;
+            --dropdown-bg: #f8f3ed;
+            --btn-dark-brown: #3e2b20;
+            --maroon-badge: #7b2d2d;
+            --bg-color: #33281f;
+            --text-color: #f5f5f5;
+            --gap: 5px;
+            --speed: 20s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+
+        /* FIX: Moved mobile bottom padding from 'body' to 'footer' so the background stays brown */
+        @media (max-width: 991px) {
+            footer {
+                padding-bottom: 100px !important;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .nav-wrapper {
+            background: var(--soft-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .logo-img {
+            height: 58px;
+            max-width: 100%;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .logo-img {
+                height: 80px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .logo-img {
+                height: 100px;
+            }
+        }
+
+        .top-icon {
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .mobile-more-btn {
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .header-currency .btn {
+            font-size: 13px;
+            font-weight: 600;
+            background: none;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 991px) {
+            .header-currency {
+                display: none !important;
+            }
+        }
+
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #1a1a1a !important;
+            padding: 10px 11px !important;
+            font-size: 12.5px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 992px) {
+            .navbar-nav .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 5px;
+                width: 0%;
+                height: 2px;
+                background: var(--brand-brown);
+                transition: 0.3s;
+                transform: translateX(-50%);
+            }
+
+            .navbar-nav .nav-link:hover::after {
+                width: 70%;
+            }
+
+            .nav-item.dropdown:hover .dropdown-menu {
+                display: block;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: var(--dropdown-bg);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                padding: 10px 20px;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-nav .nav-item {
+                border-bottom: 1px solid #e9e0d6;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 14px 0 !important;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .navbar-nav .dropdown-menu {
+                background: #f1eae2;
+                border: none;
+                padding-left: 15px;
+                position: static !important;
+                box-shadow: none;
+            }
+        }
+
+        .dropdown-menu {
+            border: none;
+            background-color: var(--dropdown-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 0;
+            margin-top: 0;
+        }
+
+        .dropdown-item {
+            font-size: 13px;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .dropdown-item:hover {
+            background-color: #e8dfd6;
+            color: #000;
+        }
+
+        .sale-badge {
+            background-color: var(--sale-red);
+            font-size: 9px;
+            padding: 4px 6px;
+            border-radius: 4px;
+        }
+
+        /* ===== MOBILE CURRENCY PILL ===== */
+        .currency-float-mobile {
+            position: fixed;
+            bottom: 25px;
+            left: 20px;
+            z-index: 2000;
+        }
+
+        .currency-btn-pill {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .currency-btn-pill::after {
+            display: none;
+        }
+
+        @media (min-width: 992px) {
+            .currency-float-mobile {
+                display: none !important;
+            }
+        }
+
+        /* ===== FOOTER & WHATSAPP ===== */
+        .footer-link {
+            color: #e5d9cc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        .social-icon {
+            color: #e5d9cc;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            color: #fff;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            background-color: #25d366;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        /* ===== MARQUEE ===== */
+        .marquee {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 15px 0;
+            overflow: hidden;
+            user-select: none;
+            display: flex;
+            font-family: sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: font-style 0.3s ease;
+        }
+
+        .marquee:hover .marquee-group span {
+            font-style: italic;
+        }
+
+        .marquee-content {
+            display: flex;
+            flex-shrink: 0;
+            min-width: 100%;
+            gap: var(--gap);
+            animation: scroll-left var(--speed) linear infinite;
+        }
+
+        .marquee-group {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: space-around;
+            gap: var(--gap);
+            min-width: 100%;
+        }
+
+        .marquee-group span {
+            white-space: nowrap;
+            font-size: x-large;
+            display: flex;
+            align-items: center;
+            transition: font-style 0.3s ease;
+        }
+
+        @keyframes scroll-left {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* ===== IMAGE MARQUEE ===== */
+        .image-marquee {
+            width: 100%;
+            overflow: hidden;
+            user-select: none;
+            background-color: #fff;
+            padding: 20px 0;
+        }
+
+        .image-marquee-content {
+            display: flex;
+            flex-shrink: 0;
+            min-width: 100%;
+            gap: 15px;
+            animation: scroll-images 30s linear infinite;
+        }
+
+        .image-marquee-group {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            gap: 15px;
+            min-width: 100%;
+        }
+
+        .image-marquee-group img {
+            width: 500px;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        @keyframes scroll-images {
+            from {
+                transform: translateX(0);
+            }
+
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .image-marquee-group img {
+                width: 200px;
+            }
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @media (min-width: 576px) {
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                font-size: 30px;
+                bottom: 25px;
+                right: 25px;
+            }
+        }
+
+        /* ===== HERITAGE SECTION STYLES ===== */
+        .heritage-title {
+            font-family: "Cinzel", "Times New Roman", serif;
+            /* Matches your existing serif theme */
+            font-size: 2.5rem;
+            color: #4a3a2e;
+            /* Dark brown color */
+            font-weight: 500;
+            letter-spacing: -0.5px;
+        }
+
+        .heritage-desc {
+            font-family: sans-serif;
+            color: #333333;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .heritage-img {
+            /* Subtle styling to match the image in the screenshot */
+            filter: grayscale(100%) contrast(1.1);
+            /* Makes it black & white if your source image isn't already */
+            object-fit: cover;
+            max-height: 450px;
+        }
+
+        .heritage-divider {
+            border-top: 1px solid #d5ded1;
+            /* Soft greyish-green line from your existing palette */
+            opacity: 1;
+            margin: 0;
+        }
+
+        /* Adjust text padding on larger screens to match image layout */
+        @media (min-width: 992px) {
+            .heritage-desc {
+                padding: 0 10%;
+            }
+        }
+        /* ===== REASONS TO BUY SECTION ===== */
+.reasons-section {
+  background-color: #382b22; /* Rich dark brown background */
+  color: #ffffff;
+}
+
+.reasons-title {
+  font-family: "Cinzel", "Playfair Display", serif;
+  font-size: 2.8rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+  line-height: 1.3;
+}
+
+/* Timeline Layout */
+.reasons-line {
+  position: absolute;
+  top: 6px;
+  left: 15px; /* Matches Bootstrap col padding */
+  width: calc(100% - 30px);
+  height: 1px;
+  background-color: #ffffff;
+  z-index: 1;
+}
+
+.reason-box {
+  position: relative;
+}
+
+.reason-dot {
+  position: absolute;
+  top: 0;
+  left: 15px; /* Align with column start */
+  width: 13px;
+  height: 13px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  z-index: 2;
+}
+
+.reason-content {
+  padding-top: 40px; /* Space below the dot/line */
+}
+
+/* Typography inside columns */
+.reason-num {
+  font-family: "Cinzel", "Playfair Display", serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  margin-bottom: 15px;
+  line-height: 1;
+}
+
+.reason-heading {
+  font-family: "Cinzel", "Playfair Display", serif;
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+.reason-text {
+  font-family: "Tenor Sans", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 300; /* Thin, elegant body text */
+  line-height: 1.6;
+  opacity: 0.9;
+  padding-right: 15px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .reasons-title {
+    font-size: 2rem;
+  }
+  .reason-content {
+    padding-top: 0;
+  }
+  .reason-num {
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <div class="nav-wrapper">
+        <div class="d-flex align-items-center justify-content-between px-3 px-md-5 py-2">
+            <div class="d-flex align-items-center gap-3" style="min-width:70px;">
+                <div class="d-none d-lg-flex align-items-center gap-3">
+                    <button class="btn p-0 border-0" data-bs-toggle="offcanvas" data-bs-target="#myOffcanvas">
+                        <i class="bi bi-search top-icon"></i>
+                    </button>
+                </div>
+                <div class="d-lg-none">
+                    <button class="mobile-more-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <i class="bi bi-list top-icon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-grow-1 text-center">
+                <a href="index.html"><img src="img/dayal logo.png" class="logo-img" alt="Dayal Opticals" /></a>
+            </div>
+            <div class="d-flex align-items-center justify-content-end gap-3" style="min-width:70px;">
+                <div class="dropdown d-none d-lg-block header-currency">
+                    <button class="btn dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                        <img src="https://flagcdn.com/w20/in.png" width="18" id="currentFlag" alt="flag" />
+                        <span id="currentCode">INR</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/in.png" width="16"
+                                    alt="in" />
+                                INR</a></li>
+                        <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/us.png" width="16"
+                                    alt="us" />
+                                USD</a></li>
+                        <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/eu.png" width="16"
+                                    alt="eu" />
+                                EUR</a></li>
+                    </ul>
+                </div>
+                                <a href="sign-in.html"><i class="bi bi-person top-icon"></i></a>
+
+                <button class="btn p-0 border-0 position-relative shadow-none" data-bs-toggle="offcanvas"
+                    data-bs-target="#cartOffcanvas">
+                    <i class="bi bi-cart top-icon"></i>
+                    <span class="badge rounded-circle bg-black position-absolute top-0 start-100 translate-middle"
+                        style="font-size:10px;padding:3px 6px;min-width:18px">0</span>
+                </button>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-lg py-1">
+            <div class="container-fluid px-2 px-md-4 position-relative">
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                    <ul class="navbar-nav flex-wrap justify-content-center">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">SHOP</a>
+                            <ul class="dropdown-menu">
+                                 <li><a class="dropdown-item" href="shop-men.html">Men</a></li>
+                <li><a class="dropdown-item" href="shop-women.html">Women</a></li>
+                <li><a class="dropdown-item" href="shop-kids.html">Kids</a></li>
+                <li><a class="dropdown-item" href="shop-unisex.html">Unisex</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">BRANDS</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="GUCCI.HTML">GUCCI</a></li>
+                                <li><a class="dropdown-item" href="Ray-Ban.html">RAY-BAN</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="sale.html">SALE <span
+                                    class="badge sale-badge ms-1">ENDS
+                                    SOON</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="collector.html">COLLECTOR'S EDITION</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">SUNGLASSES</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="sunglass.html">All Sunglasses</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">OPTICALS</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="optical.html">All Frame</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="our story.html">OUR STORY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="OUR BOUTIQUES.html">OUR BOUTIQUES</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ===== MOBILE CURRENCY PILL ===== -->
+    <div class="currency-float-mobile dropup">
+        <button class="currency-btn-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <img src="https://flagcdn.com/w20/in.png" width="20" id="pillFlag" alt="flag" />
+            <span id="pillCode">INR</span>
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/in.png" width="16" alt="in" />
+                    INR</a>
+            </li>
+            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/us.png" width="16" alt="us" />
+                    USD</a>
+            </li>
+            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/eu.png" width="16" alt="eu" />
+                    EUR</a>
+            </li>
+        </ul>
+    </div>
+    <!-- ================= main content ================= -->
+    <div class="text-center mb-5 pb-3">
+        <!-- Map Graphic Image (Ensure you save your map image as 'boutiques-map.png' inside your 'img' folder) -->
+        <img src="img/cropcover.png" alt="Dayal Opticals" class="img-fluid"
+            style="width: 100%; max-width: 1550px; height: auto; object-fit: contain;">
+    </div>
+    <!-- ================= HERITAGE SECTION ================= -->
+    <!-- SECTION-1 -->
+    <section class="container my-5 pt-4">
+        <div class="row align-items-center g-5 mb-5">
+
+            <!-- Text Content -->
+            <div class="col-lg-6 text-center px-md-5">
+                <h2 class="heritage-title">Heritage</h2>
+                <p class="heritage-desc mt-3">
+                    Founded by the visionary Mr Dayal Das Kalra and scaled<br class="d-none d-lg-block">
+                    by his son, Mr Navneet Kalra, the legacy of Dayal Opticals<br class="d-none d-lg-block">
+                    is now helmed by the third generation of the family.
+                </p>
+            </div>
+
+            <!-- Image Content -->
+            <div class="col-lg-6">
+                <img src="img/about.png" alt="Dayal Opticals Heritage"
+                    class="img-fluid rounded-3 shadow-sm w-100 heritage-img">
+            </div>
+
+        </div>
+
+        <!-- Bottom Divider Line -->
+        <hr class="heritage-divider">
+    </section>
+    <!-- SECTION-2 -->
+    <section class="container my-5 pt-4">
+        <div class="row align-items-center g-5 mb-5">
+
+            <!-- Image Content -->
+            <div class="col-lg-6">
+                <img src="img/identity.png" alt="Dayal Opticals Heritage"
+                    class="img-fluid rounded-3 shadow-sm w-100 heritage-img">
+            </div>
+            <!-- Text Content -->
+            <div class="col-lg-6 text-center px-md-5">
+                <h2 class="heritage-title">Identity</h2>
+                <p class="heritage-desc mt-3">
+                <p>We’re curators. The protagonist of the Indian luxury eyewear scene. </p>
+                <p>On the surface, our stores offer eyewear products and<br class="d-none d-lg-block"> optometry
+                    services.</p>
+                But the unique essence of Dayal Opticals comes from our endeavour<br class="d-none d-lg-block">
+                to offer a personalised boutique experience.
+                </p>
+            </div>
+
+
+        </div>
+
+        <!-- Bottom Divider Line -->
+        <hr class="heritage-divider">
+    </section>
+    <!-- SECTION-3 -->
+    <section class="container my-5 pt-4">
+        <div class="row align-items-center g-5 mb-5">
+
+            <!-- Text Content -->
+            <div class="col-lg-6 text-center px-md-5">
+                <h2 class="heritage-title">Work</h2>
+                <p class="heritage-desc mt-3">
+                <p>
+
+                </p> We host an extensive curation of eyewear, hand-picked specially<br class="d-none d-lg-block">
+                for the Indian audience, from brands at the
+                forefront of luxury to<br class="d-none d-lg-block">
+                independent houses with a singular artistic vision. We also<br class="d-none d-lg-block">
+                offer a wide range of contact lenses, including<br class="d-none d-lg-block">
+                daily disposables, coloured lenses, and more.
+                </p>
+                <p>
+                    Our optometry service is also supported by a highly-qualified and<br class="d-none d-lg-block">
+                    seasoned staff, and we dispense visioncare solutions using only the<br class="d-none d-lg-block">
+                    world-leading technologies of brands like Zeiss and Essilor.
+                </p>
+                <p>
+                    Our assistance is tailored to meet each need of our client, because<br class="d-none d-lg-block">
+                    we want our customers to experience luxury, not simply own it.
+                </p>
+                </p>
+            </div>
+
+            <!-- Image Content -->
+            <div class="col-lg-6">
+                <img src="img/work.png" alt="Dayal Opticals Heritage"
+                    class="img-fluid rounded-3 shadow-sm w-100 heritage-img">
+            </div>
+
+        </div>
+
+        <!-- Bottom Divider Line -->
+        <hr class="heritage-divider">
+    </section>
+    <!-- SECTION-4 -->
+    <section class="container my-5 pt-4">
+        <div class="row align-items-center g-5 mb-5">
+
+            <!-- Image Content -->
+            <div class="col-lg-6">
+                <img src="img/map.png" alt="Dayal Opticals Heritage"
+                    class="img-fluid rounded-3 shadow-sm w-100 heritage-img">
+            </div>
+            <!-- Text Content -->
+            <div class="col-lg-6 text-center px-md-5">
+                <h2 class="heritage-title">Presence</h2>
+                <p class="heritage-desc mt-3">
+                <p>
+                    With 14 stores nestled across prime locations in the Delhi region, we remain at the heart of the
+                    city. As we expanded into Punjab, our presence grew to 17 stores, including a flagship store in
+                    Chandigarh and India’s very first Luxury Pop-Up Store in Mohali.
+                </p>
+                <p>
+                    This growth has now extended to the cosmopolitan heart of India with the opening of our 18th store
+                    at the iconic Kala Ghoda, Mumbai. It brings Dayal Opticals’ legacy of craftsmanship and premium
+                    eyewear to a new circle of connoisseurs.
+                </p>
+
+                In 2021, we embraced the digital realm, bringing our collections closer to you. Every store, both
+                physical and online, stands as a testament to our commitment to eyewear fashion.
+
+                This is our journey of uniting you with the finest in eyewear, all within one frame.
+                </p>
+            </div>
+
+
+        </div>
+
+        <!-- Bottom Divider Line -->
+        <hr class="heritage-divider">
+    </section>
+
+    <!-- ================= REASONS TO BUY SECTION ================= -->
+<section class="reasons-section py-5">
+  <div class="container py-5 my-md-4">
+    
+    <!-- Section Title -->
+    <h2 class="reasons-title text-center mb-5 pb-md-4">
+      REASONS TO BUY<br>FROM DAYAL OPTICALS
+    </h2>
+
+    <!-- Timeline Row -->
+    <div class="row position-relative mt-4">
+      <!-- Horizontal Line (Desktop Only) -->
+      <div class="reasons-line d-none d-md-block"></div>
+
+      <!-- Reason 1 -->
+      <div class="col-md-4 reason-box mb-5 mb-md-0">
+        <div class="reason-dot d-none d-md-block"></div>
+        <div class="reason-content">
+          <div class="reason-num">01</div>
+          <h3 class="reason-heading">AUTHENTICITY</h3>
+          <p class="reason-text">
+            Dayal Opticals is the authorized reseller of 60+ international eyewear brands. We offer a curation which is nothing but authentic because it's hand-picked directly from the brands & their distributors.
+          </p>
+        </div>
+      </div>
+
+      <!-- Reason 2 -->
+      <div class="col-md-4 reason-box mb-5 mb-md-0">
+        <div class="reason-dot d-none d-md-block"></div>
+        <div class="reason-content">
+          <div class="reason-num">02</div>
+          <h3 class="reason-heading">DIVERSITY</h3>
+          <p class="reason-text">
+            We house the most expansive curation of luxury eyewear in India, ranging from brands at the height of luxury to independent maisons with refined artistic visions.
+            <br><br>
+            With Dayal Opticals, you'll never miss out on what the world is wearing.
+          </p>
+        </div>
+      </div>
+
+      <!-- Reason 3 -->
+      <div class="col-md-4 reason-box">
+        <div class="reason-dot d-none d-md-block"></div>
+        <div class="reason-content">
+          <div class="reason-num">03</div>
+          <h3 class="reason-heading">SERVICE</h3>
+          <p class="reason-text">
+            Our service is centered around our core belief that true luxury is not just bought but also thoroughly experienced. To sustain that, we are supported by a team of highly qualified and seasoned staff of optometrists and consultants.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-5" style="background-color:#402d1d;color:#e5d9cc;font-family:Arial,sans-serif;line-height:1.6;">
+        <div class="container-fluid px-3 px-md-5" style="max-width:1400px;">
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">About Dayal Opticals</h3>
+                    <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+            <li><a href="our story.html" class="footer-link">About Us</a></li>
+            <li><a href="OUR BOUTIQUES.html" class="footer-link">Store Locator</a></li>
+            <li><a href="blog.html" class="footer-link">Blogs</a></li>
+            <li><a href="warrenty.html" class="footer-link">Authenticity &amp; Warranty</a></li>
+            <li><a href="career.html" class="footer-link">Work with us</a></li>
+            <li><a href="faq.html" class="footer-link">FAQs</a></li>
+          </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">Policy Pages</h3>
+                    <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+                        <li><a href="#" class="footer-link">Refund &amp; Cancellation Policy</a></li>
+                        <li><a href="#" class="footer-link">Shipping Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms &amp; Condition</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Exchange &amp; Return Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">Top Brands</h3>
+                    <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+                        <li><a href="#" class="footer-link">Gucci</a></li>
+                        <li><a href="#" class="footer-link">Ray-Ban</a></li>
+                        <li><a href="#" class="footer-link">Oakley</a></li>
+                        <li><a href="#" class="footer-link">Prada</a></li>
+                        <li><a href="#" class="footer-link">Ray-Ban Meta</a></li>
+                        <li><a href="#" class="footer-link">Burberry</a></li>
+                        <li><a href="#" class="footer-link">David Beckham</a></li>
+                        <li><a href="#" class="footer-link">Gast</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">Contact Us</h3>
+                    <p class="m-0 mb-2 text-white"><strong>Phone Number:</strong></p>
+                    <p class="m-0" style="font-size:0.9rem;">Delhi – +91 9310106605 / 011 24698588</p>
+                    <p class="m-0" style="font-size:0.9rem;">Mumbai – +91 9205425544 / 022-45785212</p>
+                    <p class="m-0" style="font-size:0.9rem;">Gurugram – +91 9310100915 / 0124-4378587</p>
+                    <p class="m-0" style="font-size:0.9rem;">Chandigarh – +91 89204 65856</p>
+                    <p class="m-0" style="font-size:0.9rem;">Mohali – +91 8383933967</p>
+                    <p class="mt-3 mb-0" style="font-size:0.9rem;">Customer care – +91 9354651521 (Mon to Sat: 10am to
+                        7pm)</p>
+                    <p class="m-0" style="font-size:0.9rem;">Email: info@dayalopticalsindia.com</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5" style="max-width:400px;">
+                <label for="footer-email" class="form-label fw-bold text-white" style="font-size:0.95rem;">Subscribe to
+                    stay
+                    updated about offers, stock updates and more</label>
+                <div class="d-flex border p-1 border-light border-opacity-50">
+                    <input type="email" id="footer-email" placeholder="Email"
+                        class="form-control shadow-none bg-transparent border-0 text-white rounded-0" />
+                    <button type="button" class="btn text-white px-3 py-0 border-0 fs-5"><i
+                            class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+            <hr class="border-light border-opacity-25 my-4" />
+            <div class="d-flex align-items-center gap-4 opacity-75" style="font-size:0.85rem;">
+                <div style="cursor:pointer;"><span>English <i class="bi bi-chevron-down"></i></span></div>
+                <div>&copy; 2026 Dayal Opticals, All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener"><i
+            class="bi bi-whatsapp"></i></a>
+
+    <!-- ===== OFFCANVASES ===== -->
+    <div class="offcanvas offcanvas-start" id="myOffcanvas" tabindex="-1" aria-labelledby="searchOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="searchOffcanvasLabel">Search</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex w-100">
+                <input class="form-control rounded-0 shadow-none border-dark" type="search"
+                    placeholder="Search our store..." />
+                <button class="btn btn-dark rounded-0 px-3" type="button"><i class="bi bi-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+ <!-- ================= CART OFFCANVAS ================= -->
+<div class="offcanvas offcanvas-end" id="cartOffcanvas" tabindex="-1" aria-labelledby="cartOffcanvasLabel" style="background-color: var(--soft-bg); z-index: 1065;">
+  <div class="offcanvas-header border-bottom bg-white">
+    <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  
+  <div class="offcanvas-body d-flex flex-column">
+    <div class="container-fluid py-2">
+      <!-- ITEM 1 -->
+      <div class="cart-item border-bottom pb-3 mb-3">
+        <div class="row align-items-start">
+          <div class="col-4">
+            <img src="img/Ophy_Eyewear_Sunglass_Miles_01D_4-308449_298x298_crop_center.webp" class="img-fluid" style="height: 80px; object-fit: contain;">
+          </div>
+          <div class="col-8">
+            <p class="text-muted fw-bold mb-0" style="font-size: 12px;">RAY BAN</p>
+            <h6 class="fw-bold mb-2">WAYFARER ORB 2140F</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="qty-box border d-flex align-items-center">
+                <button class="btn btn-sm" style="padding: 2px 8px;">−</button>
+                <span class="px-2">1</span>
+                <button class="btn btn-sm" style="padding: 2px 8px;">+</button>
+              </div>
+              <div class="price fw-bold">₹24,191.20</div>
+            </div>
+            <i class="bi bi-trash mt-2 d-inline-block text-danger" style="cursor:pointer"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="cart-item border-bottom pb-3 mb-3">
+        <div class="row align-items-start">
+          <div class="col-4">
+            <img src="img/RAYBAN_2215_901-31_56_1.._298x298_crop_center.webp" class="img-fluid" style="height: 80px; object-fit: contain;">
+          </div>
+          <div class="col-8">
+            <p class="text-muted fw-bold mb-0" style="font-size: 12px;">VERSACE</p>
+            <h6 class="fw-bold mb-2">OVE 2287 LUXURY</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="qty-box border d-flex align-items-center">
+                <button class="btn btn-sm" style="padding: 2px 8px;">−</button>
+                <span class="px-2">1</span>
+                <button class="btn btn-sm" style="padding: 2px 8px;">+</button>
+              </div>
+              <div class="price fw-bold">₹6,600.00</div>
+            </div>
+            <i class="bi bi-trash mt-2 d-inline-block text-danger" style="cursor:pointer"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY SECTION -->
+    <div class="mt-auto border-top pt-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-semibold">Total:</span>
+        <span class="cart-total fw-bold fs-5" id="cartTotal">₹30,791.20</span>
+      </div>
+      <a href="seven.html" class="btn btn-dark w-100 fw-bold py-3 rounded-0">PROCEED TO CHECKOUT</a>
+      <button class="btn btn-link w-100 text-dark text-decoration-none mt-2" data-bs-dismiss="offcanvas">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

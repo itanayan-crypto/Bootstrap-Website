@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Latest News – Dayal Opticals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <style>
+    :root {
+      --brown-dark:   #3a2a1a;
+      --brown-light:  #8b6340;
+      --cream:        #f7f3ee;
+      --gold:         #c9a84c;
+      --soft-bg:      #fdf9f4;
+      --dropdown-bg:  #f8f3ed;
+      --border-color: #d4c5b0;
+      --sale-red:     #ff3232;
+    }
+
+    body {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      background: #fff;
+      color: var(--brown-dark);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* ── NAV & CSS TOGGLES ── */
+    .nav-wrapper { background: var(--soft-bg); box-shadow: 0 2px 10px rgba(0,0,0,.05); position: sticky; top: 0; z-index: 1030; }
+    .logo-text   { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 700; color: var(--brown-dark); letter-spacing: 2px; text-decoration: none; line-height: 1; }
+    .logo-sub    { font-size: 8px; letter-spacing: 4px; color: var(--brown-light); text-transform: uppercase; display: block; text-align: center; }
+    .top-icon    { font-size: 1.25rem; color: #333; transition: color .2s; cursor: pointer; }
+    .top-icon:hover { color: var(--brown-light); }
+
+    .navbar-nav .nav-link { font-weight: 500; font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: #1a1a1a !important; position: relative; padding: 10px 11px !important; }
+    
+    /* Pure CSS Dropdowns */
+    .dropdown:hover .dropdown-menu,
+    .dropup:hover .dropdown-menu { display: block; }
+    
+    @media (min-width: 992px) {
+      .navbar-nav .nav-link::after { content:''; position:absolute; left:50%; bottom:5px; width:0; height:2px; background:#2d2d2d; transition:.3s; transform:translateX(-50%); }
+      .navbar-nav .nav-link:hover::after { width:70%; }
+      .nav-item.dropdown:hover > .dropdown-menu { display: block; }
+    }
+    @media (max-width: 991px) {
+      /* Pure CSS Mobile Menu Hack */
+      #mobileNavToggle:checked ~ nav .navbar-collapse { display: block; background: var(--dropdown-bg); position: absolute; top: 100%; left: 0; right: 0; padding: 8px 20px; max-height: 80vh; overflow-y: auto; box-shadow: 0 10px 15px rgba(0,0,0,.1); z-index: 1000; }
+      .navbar-nav .nav-item { border-bottom: 1px solid #e9e0d6; }
+      .navbar-nav .nav-link { padding: 13px 0 !important; }
+      .navbar-nav .dropdown-menu { background: #f1eae2; border: none; padding-left: 14px; position: static !important; box-shadow: none; }
+    }
+    .dropdown-menu { border: none; background: var(--dropdown-bg); box-shadow: 0 10px 30px rgba(0,0,0,.08); border-radius: 0; margin-top: 0; }
+    .dropdown-item { font-size: 12px; padding: 9px 18px; text-transform: uppercase; font-weight: 500; color: #444; }
+    .dropdown-item:hover { background: #e8dfd6; color: #000; }
+    .sale-badge  { background: var(--sale-red); font-size: 8px; padding: 3px 5px; border-radius: 3px; }
+
+    /* Pure CSS Search Bar Hack */
+    #searchBar { display: none; background: #fff; border-top: 1px solid #e9e0d6; width: 100%; }
+    #searchToggle:checked ~ #searchBar { display: block; }
+    #searchBar input { border: none; border-bottom: 1.5px solid var(--brown-dark); background: transparent; font-family: 'Josefin Sans', sans-serif; font-size: 14px; outline: none; color: var(--brown-dark); }
+    #searchBar input::placeholder { color: #aaa; letter-spacing: 1px; }
+
+    /* Pure CSS Cart Offcanvas */
+    #cartCanvas { position: fixed; top: 0; right: 0; width: 350px; max-width: 100%; height: 100vh; background: var(--soft-bg); z-index: 1050; transform: translateX(100%); transition: transform 0.3s ease-in-out; box-shadow: -5px 0 15px rgba(0,0,0,0.1); display: flex; flex-direction: column; }
+    #cartToggle:checked ~ #cartCanvas { transform: translateX(0); }
+    #cartBackdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 1040; }
+    #cartToggle:checked ~ #cartBackdrop { display: block; }
+    
+    /* ── BREADCRUMB ── */
+    .breadcrumb { --bs-breadcrumb-divider: '/'; font-size: 12px; }
+    .breadcrumb-item a { color: #555; text-decoration: none; }
+    .breadcrumb-item a:hover { text-decoration: underline; }
+    .breadcrumb-item.active { color: #888; }
+
+    /* ── PAGE TITLE ── */
+    .page-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px, 5vw, 58px); font-weight: 700; color: var(--brown-dark); letter-spacing: 1px; }
+
+    /* ── FILTER PILLS ── */
+    .filter-pill { border: 1px solid var(--border-color); background: transparent; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; padding: 6px 16px; color: #555; border-radius: 0; transition: all .2s; cursor: pointer; text-decoration: none; display: inline-block; }
+    .filter-pill:hover, .filter-pill.active { background: var(--brown-dark); color: #fff; border-color: var(--brown-dark); }
+    .sort-sel { border: 1px solid var(--border-color); background: transparent; font-family: 'Josefin Sans', sans-serif; font-size: 11px; letter-spacing: 1px; padding: 6px 14px; color: #555; outline: none; border-radius: 0; cursor: pointer; }
+
+    /* ── CARDS ── */
+    .blog-card { cursor: pointer; border: none; background: transparent; border-radius: 0; text-decoration: none; display: block; }
+    .blog-card .card-img-wrap { overflow: hidden; position: relative; }
+    .blog-card .card-img-top { object-fit: cover; transition: transform .5s ease; border-radius: 0; }
+    .blog-card:hover .card-img-top { transform: scale(1.04); }
+    .card-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--brown-dark); color: #fff;
+      font-size: 8px; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 0;
+    }
+    .blog-card .card-body { padding: 18px 4px 10px; }
+    .blog-date  { font-size: 11px; letter-spacing: .5px; color: #888; }
+    .blog-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(16px, 1.4vw, 22px); font-weight: 600; color: var(--brown-dark); line-height: 1.35; transition: color .2s; margin-bottom: 10px; }
+    .blog-card:hover .blog-title { color: var(--brown-light); }
+    .blog-excerpt { font-size: 13px; line-height: 1.75; color: #555; }
+    .blog-read-more { font-size: 12px; font-weight: 600; letter-spacing: .5px; color: var(--brown-dark); text-decoration: none; transition: gap .2s, color .2s; display: inline-flex; align-items: center; gap: 4px; }
+    .blog-read-more:hover { color: var(--brown-light); gap: 8px; }
+
+    /* row-2 wide cards */
+    .row-2-card .card-img-top { aspect-ratio: 16/9; }
+    .row-2-card .blog-title   { text-align: left; }
+
+    /* ── CSS-ONLY ARTICLE MODAL (Using :target) ── */
+    .modal-backdrop-custom { position: fixed; inset: 0; z-index: 1055; background: rgba(30,18,8,.7); display: flex; align-items: flex-start; justify-content: center; padding: 40px 16px; overflow-y: auto; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .modal-backdrop-custom:target { opacity: 1; pointer-events: all; }
+    .article-modal { background: var(--soft-bg); max-width: 800px; width: 100%; transform: translateY(28px); transition: transform .35s; }
+    .modal-backdrop-custom:target .article-modal { transform: translateY(0); }
+    .art-modal-img { width: 100%; aspect-ratio: 16/7; object-fit: cover; display: block; }
+    .art-modal-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.92); border: none; font-size: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--brown-dark); transition: background .2s; text-decoration: none; }
+    .art-modal-close:hover { background: #fff; }
+    .art-modal-meta  { font-size: 11px; letter-spacing: 1px; color: #999; text-transform: uppercase; }
+    .art-modal-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 4vw, 40px); font-weight: 700; color: var(--brown-dark); line-height: 1.2; }
+    .art-modal-body p  { font-size: 15px; line-height: 1.85; color: #444; }
+    .art-modal-body h3 { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 600; color: var(--brown-dark); margin: 30px 0 12px; }
+    .share-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; color: var(--brown-dark); font-size: 13px; text-decoration: none; transition: all .2s; cursor: pointer; background: transparent; }
+    .share-btn:hover { background: var(--brown-dark); color: #fff; border-color: var(--brown-dark); }
+
+    /* ── NEWSLETTER (Pure CSS Auto-Popup & Hide Hack) ── */
+    #nlCloseToggle:checked ~ .nl-backdrop { display: none !important; }
+    .nl-backdrop { position: fixed; inset: 0; z-index: 1060; background: rgba(30,18,8,.65); display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; animation: showPopup 0.5s 3s forwards; }
+    @keyframes showPopup { to { opacity: 1; pointer-events: all; } }
+    .nl-box { background: var(--soft-bg); max-width: 500px; width: 90%; padding: 52px 44px; text-align: center; position: relative; transform: scale(.92); animation: scaleUp 0.5s 3s forwards; }
+    @keyframes scaleUp { to { transform: scale(1); } }
+    .nl-box h2 { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 700; color: var(--brown-dark); }
+    .nl-box p  { font-size: 13px; color: #666; line-height: 1.7; }
+    .nl-input  { border: none; border-bottom: 1.5px solid var(--brown-dark); background: transparent; font-family: 'Josefin Sans', sans-serif; font-size: 14px; padding: 10px 4px; outline: none; color: var(--brown-dark); width: 100%; }
+    .nl-btn    { background: var(--brown-dark); color: #fff; border: none; padding: 13px; font-family: 'Josefin Sans', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; width: 100%; transition: background .2s; cursor: pointer; }
+    .nl-btn:hover { background: var(--brown-light); }
+    .nl-skip   { font-size: 11px; color: #aaa; cursor: pointer; display: inline-block; }
+    .nl-skip:hover { color: #666; }
+
+    /* ── FOOTER ── */
+    .site-footer { background: #402d1d; color: #e5d9cc; }
+    .footer-link { color: #e5d9cc; text-decoration: none; font-size: .93rem; transition: color .3s; }
+    .footer-link:hover { color: #fff; }
+    .footer-social a { color: #e5d9cc; font-size: 1.2rem; transition: color .3s; }
+    .footer-social a:hover { color: #fff; }
+    .footer-subscribe input { background: transparent; border: none; color: #fff; font-size: 14px; outline: none; }
+    .footer-subscribe input::placeholder { color: rgba(255,255,255,.4); }
+
+    /* ── UTILS ── */
+    .whatsapp-float { position: fixed; bottom: 22px; right: 18px; background: #25d366; color: #fff; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 26px; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,.3); text-decoration: none; transition: transform .2s; }
+    .whatsapp-float:hover { transform: scale(1.1); color: #fff; }
+    
+    .back-top { position: fixed; bottom: 90px; right: 80px; z-index: 1999; width: 40px; height: 40px; background: var(--brown-dark); color: #fff; border: none; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background .3s; border-radius: 0; text-decoration: none; }
+    .back-top:hover { background: var(--brown-light); color: #fff; }
+    
+    .currency-mobile { position: fixed; bottom: 80px; left: 18px; z-index: 2000; }
+    @media (min-width: 992px) { .currency-mobile { display: none !important; } }
+
+    /* ── SCROLL ANIMATION (CSS only) ── */
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(22px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.8s ease forwards; }
+    .del-1 { animation-delay: 0.1s; }
+    .del-2 { animation-delay: 0.2s; }
+
+    @media (max-width: 991px) { .site-footer { padding-bottom: 100px !important; } }
+  </style>
+</head>
+<body id="top">
+
+<!-- State Toggles for CSS Functionality -->
+<input type="checkbox" id="nlCloseToggle" class="d-none">
+<input type="checkbox" id="cartToggle" class="d-none">
+
+<!-- ===================== NAVBAR ===================== -->
+<div class="nav-wrapper">
+  <!-- Checkboxes for Nav and Search -->
+  <input type="checkbox" id="mobileNavToggle" class="d-none">
+  <input type="checkbox" id="searchToggle" class="d-none">
+
+  <div class="d-flex align-items-center justify-content-between px-3 px-md-5 py-2">
+
+    <!-- Left -->
+    <div class="d-flex align-items-center gap-3" style="min-width:70px">
+      <!-- Desktop search toggle -->
+      <label for="searchToggle" class="btn p-0 border-0 shadow-none d-none d-lg-inline-flex m-0">
+        <i class="bi bi-search top-icon"></i>
+      </label>
+      <!-- Mobile hamburger toggle -->
+      <label for="mobileNavToggle" class="btn p-0 border-0 shadow-none d-lg-none m-0">
+        <i class="bi bi-list top-icon"></i>
+      </label>
+    </div>
+
+    <!-- Logo -->
+    <div class="flex-grow-1 text-center">
+      <a href="#!" class="logo-text d-inline-block">DAYAL<span class="logo-sub">Opticals</span></a>
+    </div>
+
+    <!-- Right -->
+    <div class="d-flex align-items-center gap-3 justify-content-end" style="min-width:70px">
+      <!-- Currency desktop -->
+      <div class="dropdown d-none d-lg-block position-relative">
+        <button class="btn p-0 border-0 shadow-none d-flex align-items-center gap-1">
+          <img src="https://flagcdn.com/w20/in.png" width="17" alt="flag" />
+          <span style="font-size:12px;font-weight:600">INR</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end position-absolute">
+          <li><a class="dropdown-item" href="#!"><img src="https://flagcdn.com/w20/in.png" width="15" alt="in" /> INR</a></li>
+          <li><a class="dropdown-item" href="#!"><img src="https://flagcdn.com/w20/us.png" width="15" alt="us" /> USD</a></li>
+          <li><a class="dropdown-item" href="#!"><img src="https://flagcdn.com/w20/eu.png" width="15" alt="eu" /> EUR</a></li>
+        </ul>
+      </div>
+      <a href="#!"><i class="bi bi-person top-icon"></i></a>
+      <label for="cartToggle" class="btn p-0 border-0 shadow-none position-relative m-0 cursor-pointer">
+        <i class="bi bi-cart top-icon"></i>
+        <span class="badge bg-dark rounded-circle position-absolute top-0 start-100 translate-middle" style="font-size:9px;padding:3px 5px;min-width:17px">0</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Desktop search bar (CSS Toggled) -->
+  <div id="searchBar" class="px-4 py-2">
+    <input type="search" class="form-control rounded-0 shadow-none border-0 border-bottom" placeholder="Search articles, brands, topics…" autocomplete="off" />
+  </div>
+
+  <!-- Nav links -->
+  <nav class="navbar navbar-expand-lg py-0 position-relative">
+    <div class="container-fluid px-2 px-md-4">
+      <div class="collapse navbar-collapse justify-content-center">
+        <ul class="navbar-nav flex-wrap justify-content-center">
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#!">Shop</a>
+            <ul class="dropdown-menu">
+               <li><a class="dropdown-item" href="shop-men.html">Men</a></li>
+                <li><a class="dropdown-item" href="shop-women.html">Women</a></li>
+                <li><a class="dropdown-item" href="shop-kids.html">Kids</a></li>
+                <li><a class="dropdown-item" href="shop-unisex.html">Unisex</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#!">Brands</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">Gucci</a></li>
+              <li><a class="dropdown-item" href="#!">Ray-Ban</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#!">Sale <span class="badge sale-badge ms-1">ENDS SOON</span></a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Collector's Edition</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#!">Sunglasses</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">All Sunglasses</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link" href="#!">Opticals</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="#!">All Frames</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="#!">Our Story</a></li>
+          <li class="nav-item"><a class="nav-link" href="#!">Our Boutiques</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</div>
+
+<!-- Mobile Currency -->
+<div class="currency-mobile dropup">
+  <button class="btn btn-light rounded-pill d-flex align-items-center gap-2 shadow-sm" style="font-size:13px;font-weight:600">
+    <img src="https://flagcdn.com/w20/in.png" width="18" alt="flag" />
+    <span>INR</span>
+  </button>
+  <ul class="dropdown-menu mb-2 position-absolute bottom-100">
+    <li><a class="dropdown-item" href="#!"><img src="https://flagcdn.com/w20/in.png" width="15" /> INR</a></li>
+    <li><a class="dropdown-item" href="#!"><img src="https://flagcdn.com/w20/us.png" width="15" /> USD</a></li>
+    <li><a class="dropdown-item" href="#!"><img src="https://flagcdn.com/w20/eu.png" width="15" /> EUR</a></li>
+  </ul>
+</div>
+
+<!-- ===================== BREADCRUMB ===================== -->
+<div class="container-fluid px-4 px-md-5 py-3">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a href="#!">Home</a></li>
+      <li class="breadcrumb-item"><a href="#!">Blog</a></li>
+      <li class="breadcrumb-item active">Latest News</li>
+    </ol>
+  </nav>
+</div>
+
+<!-- ===================== PAGE TITLE ===================== -->
+<div class="text-center py-4 pb-5">
+  <h1 class="page-title mb-0">Latest News</h1>
+</div>
+
+<!-- ===================== FILTER BAR ===================== -->
+<div class="container-fluid px-4 px-md-5 mb-4">
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+    <div class="d-flex flex-wrap gap-2">
+      <a href="#!" class="filter-pill active">All</a>
+      <a href="#!" class="filter-pill">Brands</a>
+      <a href="#!" class="filter-pill">Trends</a>
+      <a href="#!" class="filter-pill">Tech &amp; Smart</a>
+      <a href="#!" class="filter-pill">Store News</a>
+    </div>
+    <select class="sort-sel">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+    </select>
+  </div>
+</div>
+
+<!-- ===================== BLOG GRID ===================== -->
+<div class="container-fluid px-4 px-md-5 pb-5">
+
+  <!-- ROW 1 — 3 cols -->
+  <div class="row g-4 mb-4">
+    <!-- Article 0 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="#article-0" class="blog-card card fade-in text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=800&q=80" class="card-img-top w-100" style="aspect-ratio:4/3" alt="Dayal Store" />
+          <span class="card-badge">Store News</span>
+        </div>
+        <div class="card-body text-center">
+          <p class="blog-date mb-2">March 24, 2026</p>
+          <h2 class="blog-title">From Legacy to Luxury: Dayal Opticals Brings Its Iconic Eyewear Experience</h2>
+          <p class="blog-excerpt">Dayal Opticals brings its 60-year legacy of trusted eyewear to a new generation of luxury clients…</p>
+        </div>
+      </a>
+    </div>
+    <!-- Article 1 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="#article-1" class="blog-card card fade-in del-1 text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=800&q=80" class="card-img-top w-100" style="aspect-ratio:4/3" alt="Sunglasses" />
+          <span class="card-badge">Trends</span>
+        </div>
+        <div class="card-body text-center">
+          <p class="blog-date mb-2">March 12, 2026</p>
+          <h2 class="blog-title">Where Style Meets Sunlight: Best Sunglasses Brands to Discover</h2>
+          <p class="blog-excerpt">Luxury sunglasses are more than just eye protection — they are a statement of refined taste…</p>
+        </div>
+      </a>
+    </div>
+    <!-- Article 2 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="#article-2" class="blog-card card fade-in del-2 text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=800&q=80" class="card-img-top w-100" style="aspect-ratio:4/3" alt="Oakley Meta" />
+          <span class="card-badge">Tech &amp; Smart</span>
+        </div>
+        <div class="card-body text-center">
+          <p class="blog-date mb-2">February 14, 2026</p>
+          <h2 class="blog-title">Oakley Meta: The Future of Sports Eyewear</h2>
+          <p class="blog-excerpt">Oakley Meta AI Sports Eyewear redefines performance eyewear by combining Oakley's iconic design with Meta's advanced…</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ROW 2 — 2 wide cols -->
+  <div class="row g-4 mb-4">
+    <!-- Article 3 -->
+    <div class="col-12 col-md-6">
+      <a href="#article-3" class="blog-card card row-2-card fade-in text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1583394293214-0b7b4de07f21?w=900&q=80" class="card-img-top w-100" style="aspect-ratio:16/9" alt="Valentine" />
+          <span class="card-badge">Trends</span>
+        </div>
+        <div class="card-body">
+          <p class="blog-date mb-2">February 13, 2026</p>
+          <h2 class="blog-title">This Valentine's Day, Gift a View Worth Falling For</h2>
+          <p class="blog-excerpt">Looking for a Valentine's Day gift that truly stands out? Discover luxury eyewear that speaks the language of love…</p>
+        </div>
+      </a>
+    </div>
+    <!-- Article 4 -->
+    <div class="col-12 col-md-6">
+      <a href="#article-4" class="blog-card card row-2-card fade-in del-1 text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1629732051382-bad2b6a3c9e5?w=900&q=80" class="card-img-top w-100" style="aspect-ratio:16/9" alt="Gucci" />
+          <span class="card-badge">Brands</span>
+        </div>
+        <div class="card-body">
+          <p class="blog-date mb-2">January 23, 2026</p>
+          <h2 class="blog-title">The Most Iconic Gucci Glasses Looks of All Time</h2>
+          <p class="blog-excerpt">For the ones who view their eyewear as part of their style statement, class, and aura, there is Gucci Luxury…</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ROW 3 — 3 cols -->
+  <div class="row g-4 mb-4">
+    <!-- Article 5 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="#article-5" class="blog-card card fade-in text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=800&q=80" class="card-img-top w-100" style="aspect-ratio:4/3" alt="Ray-Ban Meta" />
+          <span class="card-badge">Tech &amp; Smart</span>
+        </div>
+        <div class="card-body text-center d-flex flex-column">
+          <p class="blog-date mb-2">January 6, 2026</p>
+          <h2 class="blog-title">Ray-Ban Meta Gen 2: Everything You Need To Know</h2>
+          <p class="blog-excerpt">There was a time when sunglasses were worn to protect eyes. Today, they are as smart as the new-age mobile…</p>
+          <span class="blog-read-more mt-auto justify-content-center">Read more &rsaquo;</span>
+        </div>
+      </a>
+    </div>
+    <!-- Article 6 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="#article-6" class="blog-card card fade-in del-1 text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=800&q=80" class="card-img-top w-100" style="aspect-ratio:4/3" alt="Tom Ford" />
+          <span class="card-badge">Brands</span>
+        </div>
+        <div class="card-body text-center d-flex flex-column">
+          <p class="blog-date mb-2">December 24, 2025</p>
+          <h2 class="blog-title">Tom Ford Sunglasses: The Signature of Effortless Glamour</h2>
+          <p class="blog-excerpt">A Tom Ford frame doesn't rely on noise or theatrics. He designs frames that arrive. Each pair sharpens presence…</p>
+          <span class="blog-read-more mt-auto justify-content-center">Read more &rsaquo;</span>
+        </div>
+      </a>
+    </div>
+    <!-- Article 7 -->
+    <div class="col-12 col-md-6 col-lg-4">
+      <a href="#article-7" class="blog-card card fade-in del-2 text-decoration-none">
+        <div class="card-img-wrap">
+          <img src="https://images.unsplash.com/photo-1612535395673-1f9afe9e5c2c?w=800&q=80" class="card-img-top w-100" style="aspect-ratio:4/3" alt="MOSCOT" />
+          <span class="card-badge">Brands</span>
+        </div>
+        <div class="card-body text-center d-flex flex-column">
+          <p class="blog-date mb-2">November 21, 2025</p>
+          <h2 class="blog-title">Discover the Legacy of MOSCOT Eyewear</h2>
+          <p class="blog-excerpt">Some things you own feel like just objects. But have you ever picked up something and felt a story behind…</p>
+          <span class="blog-read-more mt-auto justify-content-center">Read more &rsaquo;</span>
+        </div>
+      </a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer py-5">
+  <div class="container-fluid px-4 px-md-5" style="max-width:1400px">
+    <div class="row g-4">
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-white mb-3">About Dayal Opticals</h6>
+        <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+            <li><a href="our story.html" class="footer-link">About Us</a></li>
+            <li><a href="OUR BOUTIQUES.html" class="footer-link">Store Locator</a></li>
+            <li><a href="blog.html" class="footer-link">Blogs</a></li>
+            <li><a href="warrenty.html" class="footer-link">Authenticity &amp; Warranty</a></li>
+            <li><a href="career.html" class="footer-link">Work with us</a></li>
+            <li><a href="faq.html" class="footer-link">FAQs</a></li>
+          </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-white mb-3">Policy Pages</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+          <li><a href="#!" class="footer-link">Refund &amp; Cancellation Policy</a></li>
+          <li><a href="#!" class="footer-link">Shipping Policy</a></li>
+          <li><a href="#!" class="footer-link">Terms &amp; Condition</a></li>
+          <li><a href="#!" class="footer-link">Privacy Policy</a></li>
+          <li><a href="#!" class="footer-link">Exchange &amp; Return Policy</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-white mb-3">Top Brands</h6>
+        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+          <li><a href="#!" class="footer-link">Gucci</a></li>
+          <li><a href="#!" class="footer-link">Ray-Ban</a></li>
+          <li><a href="#!" class="footer-link">Oakley</a></li>
+          <li><a href="#!" class="footer-link">Prada</a></li>
+          <li><a href="#!" class="footer-link">Ray-Ban Meta</a></li>
+          <li><a href="#!" class="footer-link">Burberry</a></li>
+          <li><a href="#!" class="footer-link">David Beckham</a></li>
+        </ul>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3">
+        <h6 class="fw-bold text-white mb-3">Contact Us</h6>
+        <p class="mb-1 text-white fw-semibold" style="font-size:.85rem">Phone Numbers:</p>
+        <p class="mb-0" style="font-size:.82rem">Delhi – +91 9310106605</p>
+        <p class="mb-0" style="font-size:.82rem">Mumbai – +91 9205425544</p>
+        <p class="mb-0" style="font-size:.82rem">Gurugram – +91 9310100915</p>
+        <p class="mb-0" style="font-size:.82rem">Chandigarh – +91 89204 65856</p>
+        <p class="mb-0" style="font-size:.82rem">Mohali – +91 8383933967</p>
+        <p class="mt-2 mb-0" style="font-size:.82rem">Customer care – +91 9354651521</p>
+        <p class="mb-0" style="font-size:.82rem">Email: info@dayalopticalsindia.com</p>
+        <div class="footer-social d-flex gap-3 mt-3">
+          <a href="#!" target="_blank"><i class="bi bi-facebook"></i></a>
+          <a href="#!" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="#!" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subscribe -->
+    <div class="mt-5" style="max-width:400px">
+      <label class="fw-bold text-white mb-2 d-block" style="font-size:.9rem">Subscribe for offers &amp; updates</label>
+      <div class="d-flex border border-light border-opacity-50 p-1 footer-subscribe">
+        <input type="email" class="flex-grow-1 px-2" placeholder="Your email" />
+        <button class="btn btn-sm text-white px-3 border-0 fs-5"><i class="bi bi-arrow-right"></i></button>
+      </div>
+    </div>
+
+    <hr class="border-light border-opacity-25 my-4" />
+    <p class="mb-0 opacity-75" style="font-size:.82rem">&copy; 2026 Dayal Opticals, All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Utilities -->
+<a href="#!" class="whatsapp-float"><i class="bi bi-whatsapp"></i></a>
+<a href="#top" class="back-top" title="Back to top"><i class="bi bi-chevron-up"></i></a>
+
+<!-- ================= CART OFFCANVAS ================= -->
+<div class="offcanvas offcanvas-end" id="cartOffcanvas" tabindex="-1" aria-labelledby="cartOffcanvasLabel" style="background-color: var(--soft-bg); z-index: 1065;">
+  <div class="offcanvas-header border-bottom bg-white">
+    <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  
+  <div class="offcanvas-body d-flex flex-column">
+    <div class="container-fluid py-2">
+      <!-- ITEM 1 -->
+      <div class="cart-item border-bottom pb-3 mb-3">
+        <div class="row align-items-start">
+          <div class="col-4">
+            <img src="img/Ophy_Eyewear_Sunglass_Miles_01D_4-308449_298x298_crop_center.webp" class="img-fluid" style="height: 80px; object-fit: contain;">
+          </div>
+          <div class="col-8">
+            <p class="text-muted fw-bold mb-0" style="font-size: 12px;">RAY BAN</p>
+            <h6 class="fw-bold mb-2">WAYFARER ORB 2140F</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="qty-box border d-flex align-items-center">
+                <button class="btn btn-sm" style="padding: 2px 8px;">−</button>
+                <span class="px-2">1</span>
+                <button class="btn btn-sm" style="padding: 2px 8px;">+</button>
+              </div>
+              <div class="price fw-bold">₹24,191.20</div>
+            </div>
+            <i class="bi bi-trash mt-2 d-inline-block text-danger" style="cursor:pointer"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="cart-item border-bottom pb-3 mb-3">
+        <div class="row align-items-start">
+          <div class="col-4">
+            <img src="img/RAYBAN_2215_901-31_56_1.._298x298_crop_center.webp" class="img-fluid" style="height: 80px; object-fit: contain;">
+          </div>
+          <div class="col-8">
+            <p class="text-muted fw-bold mb-0" style="font-size: 12px;">VERSACE</p>
+            <h6 class="fw-bold mb-2">OVE 2287 LUXURY</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="qty-box border d-flex align-items-center">
+                <button class="btn btn-sm" style="padding: 2px 8px;">−</button>
+                <span class="px-2">1</span>
+                <button class="btn btn-sm" style="padding: 2px 8px;">+</button>
+              </div>
+              <div class="price fw-bold">₹6,600.00</div>
+            </div>
+            <i class="bi bi-trash mt-2 d-inline-block text-danger" style="cursor:pointer"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY SECTION -->
+    <div class="mt-auto border-top pt-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-semibold">Total:</span>
+        <span class="cart-total fw-bold fs-5" id="cartTotal">₹30,791.20</span>
+      </div>
+      <a href="seven.html" class="btn btn-dark w-100 fw-bold py-3 rounded-0">PROCEED TO CHECKOUT</a>
+      <button class="btn btn-link w-100 text-dark text-decoration-none mt-2" data-bs-dismiss="offcanvas">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ===================== CSS-ONLY NEWSLETTER POPUP ===================== -->
+<div class="nl-backdrop">
+  <div class="nl-box">
+    <label for="nlCloseToggle" class="btn p-0 border-0 position-absolute top-0 end-0 m-3 fs-4 text-muted cursor-pointer"><i class="bi bi-x"></i></label>
+    <h2 class="mb-2">Stay in the Frame</h2>
+    <p class="mb-4">Get the latest eyewear news, exclusive launches, and style guides in your inbox.</p>
+    <input class="nl-input mb-3" type="email" placeholder="Your email address" />
+    <label for="nlCloseToggle" class="nl-btn text-center d-block">Subscribe</label>
+    <label for="nlCloseToggle" class="nl-skip d-block mt-3">No thanks, I'll browse freely</label>
+  </div>
+</div>
+
+<!-- ===================== CSS-ONLY ARTICLE MODALS (Statically generated) ===================== -->
+<!-- Article 0 Modal -->
+<div class="modal-backdrop-custom" id="article-0">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=1200&q=85" alt="News" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">March 24, 2026 · Store News</p>
+      <h1 class="art-modal-title mb-4">From Legacy to Luxury: Dayal Opticals Brings Its Iconic Eyewear Experience</h1>
+      <div class="art-modal-body">
+        <p>For over six decades, Dayal Opticals has been the name whispered among those who know eyewear — not just as a product, but as an experience. Founded in 1964 in the heart of Delhi's Connaught Place, the brand has quietly shaped the way discerning Indians see the world.</p>
+        <h3>A New Chapter Begins</h3><p>Today, we are proud to announce the expansion of Dayal Opticals into luxury retail formats across five Indian cities. Each boutique has been designed as an immersive environment where light, space, and craftsmanship celebrate the art of seeing well.</p>
+        <h3>What Sets Us Apart</h3><p>We have always believed that a perfect frame is not found — it is matched. Our trained optometrists and style consultants work side by side to ensure every customer leaves with not just the right prescription, but the right story on their face.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 1 Modal -->
+<div class="modal-backdrop-custom" id="article-1">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1200&q=85" alt="Trends" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">March 12, 2026 · Trends</p>
+      <h1 class="art-modal-title mb-4">Where Style Meets Sunlight: Best Sunglasses Brands to Discover</h1>
+      <div class="art-modal-body">
+        <p>Luxury sunglasses are more than just eye protection — they are a statement of refined taste, an accessory that completes an outfit before you've spoken a word. In 2026, the lines between heritage craftsmanship and contemporary cool have never been more beautifully blurred.</p>
+        <h3>The Classics That Never Fade</h3><p>Ray-Ban's Aviators remain the benchmark. This season the house introduced a titanium-frame variant with gradient lenses that catches light differently at each hour of the day. Tom Ford's FT1000 is another conversation piece — oversized, sculptural, unapologetically bold.</p>
+        <h3>The Rising Names</h3><p>MOSCOT's Lemtosh continues its quiet conquest, while Oliver Peoples has brought back the 1980s with an ultra-slim double-bridge design spotted on every fashion week front row.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 2 Modal -->
+<div class="modal-backdrop-custom" id="article-2">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=1200&q=85" alt="Tech" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">February 14, 2026 · Tech &amp; Smart</p>
+      <h1 class="art-modal-title mb-4">Oakley Meta: The Future of Sports Eyewear</h1>
+      <div class="art-modal-body">
+        <p>Oakley Meta AI Sports Eyewear redefines performance eyewear by combining Oakley's legendary optical engineering with Meta's cutting-edge AI platform, designed for athletes who demand more from their gear.</p>
+        <h3>What Makes It Different</h3><p>Open-ear speakers give athletes live coaching feedback without blocking ambient sound. Built-in sensors track pace, heart rate, and UV levels — all surfaced through a heads-up display in the right lens.</p>
+        <h3>The Design Language</h3><p>Despite the advanced technology within, the silhouette is unmistakably Oakley — aggressive, precise, built for velocity. Available exclusively at select Dayal Opticals boutiques.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 3 Modal -->
+<div class="modal-backdrop-custom" id="article-3">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1583394293214-0b7b4de07f21?w=1200&q=85" alt="Valentine" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">February 13, 2026 · Trends</p>
+      <h1 class="art-modal-title mb-4">This Valentine's Day, Gift a View Worth Falling For</h1>
+      <div class="art-modal-body">
+        <p>Love has many languages. This Valentine's Day, speak in frames. A truly considered gift — one that sees your partner, literally and figuratively — is a pair of luxury eyewear chosen with intention.</p>
+        <h3>Gift Curation Made Easy</h3><p>Our in-store stylists are trained to translate what you love about someone into a frame. The bold partner might love Gucci oversized acetate in tortoiseshell. The quietly confident one may prefer MOSCOT Lemtosh in warm cognac.</p>
+        <h3>The Art of Gifting Eyewear</h3><p>Every Dayal Opticals Valentine's gift comes in our signature lacquered box with a personal note card. We offer complimentary lens customisation for all prescription gifts — because love should always be clear-eyed.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 4 Modal -->
+<div class="modal-backdrop-custom" id="article-4">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1629732051382-bad2b6a3c9e5?w=1200&q=85" alt="Gucci" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">January 23, 2026 · Brands</p>
+      <h1 class="art-modal-title mb-4">The Most Iconic Gucci Glasses Looks of All Time</h1>
+      <div class="art-modal-body">
+        <p>There is a reason why a Gucci frame announces itself before anything else. For decades, the house has engineered glasses that are not merely worn but wielded — as tools of self-expression, confidence, and power.</p>
+        <h3>The Frames That Changed Everything</h3><p>The GG0241S, with its bold double-G temples and keyhole bridge, became the defining accessory of 2018's street style scene. The GG1000S — cat-eye, oversized, theatrical — confirmed that Gucci was not interested in subtlety.</p>
+        <h3>The Season's Standouts</h3><p>For Spring 2026, Gucci's eyewear blends 1970s archival shapes with contemporary colourways — forest green lenses in gold-plated frames, or the new translucent ivory acetate that photographs like nothing else.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 5 Modal -->
+<div class="modal-backdrop-custom" id="article-5">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=1200&q=85" alt="Ray Ban Meta" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">January 6, 2026 · Tech &amp; Smart</p>
+      <h1 class="art-modal-title mb-4">Ray-Ban Meta Gen 2: Everything You Need To Know</h1>
+      <div class="art-modal-body">
+        <p>There was a time when sunglasses were worn to protect eyes. Today, they are as smart as the phone in your pocket — and with the Ray-Ban Meta Gen 2, they are smarter than ever.</p>
+        <h3>What's New in Gen 2</h3><p>A 12-megapixel camera upgrade, an improved microphone array for clearer call audio in wind, and Meta AI deeply integrated so you can ask questions, get directions, and identify objects hands-free.</p>
+        <h3>The Fashion Factor</h3><p>What separates the Ray-Ban Meta is that it looks like nothing except a beautiful pair of Ray-Bans. Available in Wayfarer and Headliner shapes, with prescription lens options now available.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 6 Modal -->
+<div class="modal-backdrop-custom" id="article-6">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200&q=85" alt="Tom Ford" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">December 24, 2025 · Brands</p>
+      <h1 class="art-modal-title mb-4">Tom Ford Sunglasses: The Signature of Effortless Glamour</h1>
+      <div class="art-modal-body">
+        <p>A Tom Ford frame doesn't rely on noise or theatrics. He designs frames that arrive. Each pair sharpens presence with a kind of architectural confidence that is difficult to name but impossible to ignore.</p>
+        <h3>The Tom Ford Aesthetic</h3><p>Tom Ford eyewear is built on the principle that luxury is in the details. The weight of the acetate, the precision of the hinge, the way the temples meet the barrel — nothing is accidental.</p>
+        <h3>Styling Tom Ford</h3><p>A Tom Ford frame works equally well in a boardroom as on a sun-drenched terrace in Positano. That is the mark of true design — frames that elevate every context they enter.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Article 7 Modal -->
+<div class="modal-backdrop-custom" id="article-7">
+  <div class="article-modal position-relative">
+    <img src="https://images.unsplash.com/photo-1612535395673-1f9afe9e5c2c?w=1200&q=85" alt="Moscot" class="art-modal-img" />
+    <a href="#!" class="art-modal-close"><i class="bi bi-x"></i></a>
+    <div class="p-4 p-md-5">
+      <p class="art-modal-meta mb-2">November 21, 2025 · Brands</p>
+      <h1 class="art-modal-title mb-4">Discover the Legacy of MOSCOT Eyewear</h1>
+      <div class="art-modal-body">
+        <p>Some things you own feel like just objects. But have you ever picked up something and felt a story behind it? That is what a MOSCOT frame does. It carries over a century of New York life within its hinges.</p>
+        <h3>A Century on the Lower East Side</h3><p>Founded in 1899, MOSCOT began as an immigrant's eyeglass cart and grew into one of the most beloved optical houses in the world. The Lemtosh became the frame of choice for artists, writers, and thinkers.</p>
+        <h3>Why MOSCOT Endures</h3><p>MOSCOT frames are made from premium acetate in small batches, with virtually unchanged designs that have stood the test of time because they were right from the beginning.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

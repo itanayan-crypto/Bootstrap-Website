@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Latest News – Dayal Opticals</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap");
+
+        :root {
+            --brand-brown: #2d2d2d;
+            --soft-bg: #fdf9f4;
+            --sale-red: #ff3232;
+            --dropdown-bg: #f8f3ed;
+            --btn-dark-brown: #3e2b20;
+            --maroon-badge: #7b2d2d;
+            --bg-color: #33281f;
+            --text-color: #f5f5f5;
+            --gap: 5px;
+            --speed: 20s;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", Times, serif;
+            background-color: #ffffff;
+            overflow-x: clip;
+        }
+
+        @media (max-width: 991px) {
+            footer {
+                padding-bottom: 100px !important;
+            }
+        }
+
+        /* ===== HEADER ===== */
+        .nav-wrapper {
+            background: var(--soft-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1030;
+        }
+
+        .logo-img {
+            height: 58px;
+            max-width: 100%;
+            object-fit: contain;
+            transition: 0.3s;
+        }
+
+        @media (min-width: 768px) {
+            .logo-img {
+                height: 80px;
+            }
+        }
+
+        @media (min-width: 992px) {
+            .logo-img {
+                height: 100px;
+            }
+        }
+
+        .top-icon {
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #333;
+        }
+
+        .mobile-more-btn {
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+
+        .header-currency .btn {
+            font-size: 13px;
+            font-weight: 600;
+            background: none;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        @media (max-width: 991px) {
+            .header-currency {
+                display: none !important;
+            }
+        }
+
+        .navbar-nav .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #1a1a1a !important;
+            padding: 10px 11px !important;
+            font-size: 12.5px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+
+        @media (min-width: 992px) {
+            .navbar-nav .nav-link::after {
+                content: "";
+                position: absolute;
+                left: 50%;
+                bottom: 5px;
+                width: 0%;
+                height: 2px;
+                background: var(--brand-brown);
+                transition: 0.3s;
+                transform: translateX(-50%);
+            }
+
+            .navbar-nav .nav-link:hover::after {
+                width: 70%;
+            }
+
+            .nav-item.dropdown:hover .dropdown-menu {
+                display: block;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .navbar-collapse {
+                background-color: var(--dropdown-bg);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                padding: 10px 20px;
+                max-height: 80vh;
+                overflow-y: auto;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+            }
+
+            .navbar-nav .nav-item {
+                border-bottom: 1px solid #e9e0d6;
+            }
+
+            .navbar-nav .nav-link {
+                padding: 14px 0 !important;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .navbar-nav .dropdown-menu {
+                background: #f1eae2;
+                border: none;
+                padding-left: 15px;
+                position: static !important;
+                box-shadow: none;
+            }
+        }
+
+        .dropdown-menu {
+            border: none;
+            background-color: var(--dropdown-bg);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-radius: 0;
+            margin-top: 0;
+        }
+
+        .dropdown-item {
+            font-size: 13px;
+            padding: 10px 20px;
+            text-transform: uppercase;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .dropdown-item:hover {
+            background-color: #e8dfd6;
+            color: #000;
+        }
+
+        .sale-badge {
+            background-color: var(--sale-red);
+            font-size: 9px;
+            padding: 4px 6px;
+            border-radius: 4px;
+        }
+
+        /* ===== MOBILE CURRENCY PILL ===== */
+        .currency-float-mobile {
+            position: fixed;
+            bottom: 25px;
+            left: 20px;
+            z-index: 2000;
+        }
+
+        .currency-btn-pill {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 8px 15px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+        }
+
+        .currency-btn-pill::after {
+            display: none;
+        }
+
+        @media (min-width: 992px) {
+            .currency-float-mobile {
+                display: none !important;
+            }
+        }
+
+        /* ===== BLOG SPECIFIC STYLES ===== */
+        .breadcrumb {
+            --bs-breadcrumb-divider: '/';
+            font-size: 13px;
+            font-family: sans-serif;
+        }
+        
+        .breadcrumb-item a { color: #555; text-decoration: none; }
+        .breadcrumb-item a:hover { text-decoration: underline; }
+        .breadcrumb-item.active { color: #888; }
+
+        .page-title {
+            font-family: "Cormorant Garamond", serif;
+            font-size: clamp(34px, 5vw, 58px);
+            font-weight: 700;
+            color: var(--brand-brown);
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+        }
+
+        /* Blog Cards */
+        .blog-card {
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            border-radius: 0;
+            text-decoration: none;
+            display: block;
+        }
+        .blog-card .card-img-wrap { overflow: hidden; position: relative; }
+        .blog-card .card-img-top { object-fit: cover; transition: transform .5s ease; border-radius: 0; }
+        .blog-card:hover .card-img-top { transform: scale(1.04); }
+        
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--brand-brown);
+            color: #fff;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 0;
+            font-family: sans-serif;
+        }
+        
+        .blog-card .card-body { padding: 18px 4px 10px; }
+        .blog-date { font-size: 12px; letter-spacing: .5px; color: #888; font-family: sans-serif; text-transform: uppercase; }
+        .blog-title { 
+            font-family: 'Cormorant Garamond', serif; 
+            font-size: clamp(18px, 1.4vw, 24px); 
+            font-weight: 600; 
+            color: var(--brand-brown); 
+            line-height: 1.35; 
+            transition: color .2s; 
+            margin-bottom: 10px; 
+        }
+        .blog-card:hover .blog-title { color: #8b6340; }
+        .blog-excerpt { font-size: 14px; line-height: 1.75; color: #555; font-family: sans-serif; }
+        
+        .blog-read-more { 
+            font-size: 13px; 
+            font-weight: 600; 
+            letter-spacing: .5px; 
+            color: var(--brand-brown); 
+            text-decoration: none; 
+            transition: gap .2s, color .2s; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 4px; 
+            font-family: sans-serif;
+            text-transform: uppercase;
+        }
+        .blog-read-more:hover { color: #8b6340; gap: 8px; }
+
+        .row-2-card .card-img-top { aspect-ratio: 16/9; }
+        .row-2-card .blog-title { text-align: left; }
+
+        /* ===== FOOTER & WHATSAPP ===== */
+        .footer-link {
+            color: #e5d9cc;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: #fff;
+        }
+
+        .social-icon {
+            color: #e5d9cc;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            text-decoration: none;
+        }
+
+        .social-icon:hover {
+            color: #fff;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 16px;
+            background-color: #25d366;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            text-decoration: none;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        @media (min-width: 576px) {
+            .whatsapp-float {
+                width: 56px;
+                height: 56px;
+                font-size: 30px;
+                bottom: 25px;
+                right: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <div class="nav-wrapper">
+        <div class="d-flex align-items-center justify-content-between px-3 px-md-5 py-2">
+            <div class="d-flex align-items-center gap-3" style="min-width:70px;">
+                <div class="d-none d-lg-flex align-items-center gap-3">
+                    <button class="btn p-0 border-0" data-bs-toggle="offcanvas" data-bs-target="#myOffcanvas">
+                        <i class="bi bi-search top-icon"></i>
+                    </button>
+                </div>
+                <div class="d-lg-none">
+                    <button class="mobile-more-btn" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                        <i class="bi bi-list top-icon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex-grow-1 text-center">
+                <a href="index.html"><img src="img/dayal logo.png" class="logo-img" alt="Dayal Opticals" /></a>
+            </div>
+            <div class="d-flex align-items-center justify-content-end gap-3" style="min-width:70px;">
+                <div class="dropdown d-none d-lg-block header-currency">
+                    <button class="btn dropdown-toggle d-flex align-items-center gap-2" data-bs-toggle="dropdown">
+                        <img src="https://flagcdn.com/w20/in.png" width="18" id="currentFlag" alt="flag" />
+                        <span id="currentCode">INR</span>
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/in.png" width="16" alt="in" /> INR</a></li>
+                        <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/us.png" width="16" alt="us" /> USD</a></li>
+                        <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/eu.png" width="16" alt="eu" /> EUR</a></li>
+                    </ul>
+                </div>
+                <a href="sign-in.html"><i class="bi bi-person top-icon"></i></a>
+                <button class="btn p-0 border-0 position-relative shadow-none" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+                    <i class="bi bi-cart top-icon"></i>
+                    <span class="badge rounded-circle bg-black position-absolute top-0 start-100 translate-middle" style="font-size:10px;padding:3px 6px;min-width:18px">0</span>
+                </button>
+            </div>
+        </div>
+        <nav class="navbar navbar-expand-lg py-1">
+            <div class="container-fluid px-2 px-md-4 position-relative">
+                <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                    <ul class="navbar-nav flex-wrap justify-content-center">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">SHOP</a>
+                            <ul class="dropdown-menu">
+                                 <li><a class="dropdown-item" href="shop-men.html">Men</a></li>
+                <li><a class="dropdown-item" href="shop-women.html">Women</a></li>
+                <li><a class="dropdown-item" href="shop-kids.html">Kids</a></li>
+                <li><a class="dropdown-item" href="shop-unisex.html">Unisex</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">BRANDS</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="GUCCI.HTML">GUCCI</a></li>
+                                <li><a class="dropdown-item" href="Ray-Ban.html">Ray-Ban</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="sale.html">SALE <span class="badge sale-badge ms-1">ENDS SOON</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="collector.html">COLLECTOR'S EDITION</a></li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">SUNGLASSES</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="sunglass.html">All Sunglasses</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">OPTICALS</a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="optical.html">All Frame</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="our story.html">OUR STORY</a></li>
+                        <li class="nav-item"><a class="nav-link" href="OUR BOUTIQUES.html">OUR BOUTIQUES</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+    <!-- ===== MOBILE CURRENCY PILL ===== -->
+    <div class="currency-float-mobile dropup">
+        <button class="currency-btn-pill dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <img src="https://flagcdn.com/w20/in.png" width="20" id="pillFlag" alt="flag" />
+            <span id="pillCode">INR</span>
+        </button>
+        <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/in.png" width="16" alt="in" /> INR</a></li>
+            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/us.png" width="16" alt="us" /> USD</a></li>
+            <li><a class="dropdown-item" href="#"><img src="https://flagcdn.com/w20/eu.png" width="16" alt="eu" /> EUR</a></li>
+        </ul>
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-5" style="background-color:#402d1d;color:#e5d9cc;font-family:Arial,sans-serif;line-height:1.6;">
+        <div class="container-fluid px-3 px-md-5" style="max-width:1400px;">
+            <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">About Dayal Opticals</h3>
+                    <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+                        <li><a href="#" class="footer-link">About Us</a></li>
+                        <li><a href="#" class="footer-link">Store Locator</a></li>
+                        <li><a href="#" class="footer-link">Blogs</a></li>
+                        <li><a href="#" class="footer-link">Authenticity &amp; Warranty</a></li>
+                        <li><a href="#" class="footer-link">Work with us</a></li>
+                        <li><a href="#" class="footer-link">FAQs</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">Policy Pages</h3>
+                    <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+                        <li><a href="#" class="footer-link">Refund &amp; Cancellation Policy</a></li>
+                        <li><a href="#" class="footer-link">Shipping Policy</a></li>
+                        <li><a href="#" class="footer-link">Terms &amp; Condition</a></li>
+                        <li><a href="#" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#" class="footer-link">Exchange &amp; Return Policy</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">Top Brands</h3>
+                    <ul class="list-unstyled m-0 p-0 d-flex flex-column gap-2">
+                        <li><a href="#" class="footer-link">Gucci</a></li>
+                        <li><a href="#" class="footer-link">Ray-Ban</a></li>
+                        <li><a href="#" class="footer-link">Oakley</a></li>
+                        <li><a href="#" class="footer-link">Prada</a></li>
+                        <li><a href="#" class="footer-link">Ray-Ban Meta</a></li>
+                        <li><a href="#" class="footer-link">Burberry</a></li>
+                        <li><a href="#" class="footer-link">David Beckham</a></li>
+                        <li><a href="#" class="footer-link">Gast</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-6 col-lg-3">
+                    <h3 class="fs-5 fw-bold text-white mb-4">Contact Us</h3>
+                    <p class="m-0 mb-2 text-white"><strong>Phone Number:</strong></p>
+                    <p class="m-0" style="font-size:0.9rem;">Delhi – +91 9310106605 / 011 24698588</p>
+                    <p class="m-0" style="font-size:0.9rem;">Mumbai – +91 9205425544 / 022-45785212</p>
+                    <p class="m-0" style="font-size:0.9rem;">Gurugram – +91 9310100915 / 0124-4378587</p>
+                    <p class="m-0" style="font-size:0.9rem;">Chandigarh – +91 89204 65856</p>
+                    <p class="m-0" style="font-size:0.9rem;">Mohali – +91 8383933967</p>
+                    <p class="mt-3 mb-0" style="font-size:0.9rem;">Customer care – +91 9354651521 (Mon to Sat: 10am to 7pm)</p>
+                    <p class="m-0" style="font-size:0.9rem;">Email: info@dayalopticalsindia.com</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="social-icon"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-5" style="max-width:400px;">
+                <label for="footer-email" class="form-label fw-bold text-white" style="font-size:0.95rem;">Subscribe to stay updated about offers, stock updates and more</label>
+                <div class="d-flex border p-1 border-light border-opacity-50">
+                    <input type="email" id="footer-email" placeholder="Email" class="form-control shadow-none bg-transparent border-0 text-white rounded-0" />
+                    <button type="button" class="btn text-white px-3 py-0 border-0 fs-5"><i class="bi bi-arrow-right"></i></button>
+                </div>
+            </div>
+            <hr class="border-light border-opacity-25 my-4" />
+            <div class="d-flex align-items-center gap-4 opacity-75" style="font-size:0.85rem;">
+                <div style="cursor:pointer;"><span>English <i class="bi bi-chevron-down"></i></span></div>
+                <div>&copy; 2026 Dayal Opticals, All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/919876543210" class="whatsapp-float" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i></a>
+
+    <!-- ===== OFFCANVASES ===== -->
+    <div class="offcanvas offcanvas-start" id="myOffcanvas" tabindex="-1" aria-labelledby="searchOffcanvasLabel">
+        <div class="offcanvas-header border-bottom">
+            <h5 class="offcanvas-title fw-bold" id="searchOffcanvasLabel">Search</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div class="d-flex w-100">
+                <input class="form-control rounded-0 shadow-none border-dark" type="search" placeholder="Search our store..." />
+                <button class="btn btn-dark rounded-0 px-3" type="button"><i class="bi bi-search"></i></button>
+            </div>
+        </div>
+    </div>
+
+ <!-- ================= CART OFFCANVAS ================= -->
+<div class="offcanvas offcanvas-end" id="cartOffcanvas" tabindex="-1" aria-labelledby="cartOffcanvasLabel" style="background-color: var(--soft-bg); z-index: 1065;">
+  <div class="offcanvas-header border-bottom bg-white">
+    <h5 class="offcanvas-title fw-bold" id="cartOffcanvasLabel">🛒 Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  
+  <div class="offcanvas-body d-flex flex-column">
+    <div class="container-fluid py-2">
+      <!-- ITEM 1 -->
+      <div class="cart-item border-bottom pb-3 mb-3">
+        <div class="row align-items-start">
+          <div class="col-4">
+            <img src="img/Ophy_Eyewear_Sunglass_Miles_01D_4-308449_298x298_crop_center.webp" class="img-fluid" style="height: 80px; object-fit: contain;">
+          </div>
+          <div class="col-8">
+            <p class="text-muted fw-bold mb-0" style="font-size: 12px;">RAY BAN</p>
+            <h6 class="fw-bold mb-2">WAYFARER ORB 2140F</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="qty-box border d-flex align-items-center">
+                <button class="btn btn-sm" style="padding: 2px 8px;">−</button>
+                <span class="px-2">1</span>
+                <button class="btn btn-sm" style="padding: 2px 8px;">+</button>
+              </div>
+              <div class="price fw-bold">₹24,191.20</div>
+            </div>
+            <i class="bi bi-trash mt-2 d-inline-block text-danger" style="cursor:pointer"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ITEM 2 -->
+      <div class="cart-item border-bottom pb-3 mb-3">
+        <div class="row align-items-start">
+          <div class="col-4">
+            <img src="img/RAYBAN_2215_901-31_56_1.._298x298_crop_center.webp" class="img-fluid" style="height: 80px; object-fit: contain;">
+          </div>
+          <div class="col-8">
+            <p class="text-muted fw-bold mb-0" style="font-size: 12px;">VERSACE</p>
+            <h6 class="fw-bold mb-2">OVE 2287 LUXURY</h6>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="qty-box border d-flex align-items-center">
+                <button class="btn btn-sm" style="padding: 2px 8px;">−</button>
+                <span class="px-2">1</span>
+                <button class="btn btn-sm" style="padding: 2px 8px;">+</button>
+              </div>
+              <div class="price fw-bold">₹6,600.00</div>
+            </div>
+            <i class="bi bi-trash mt-2 d-inline-block text-danger" style="cursor:pointer"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUMMARY SECTION -->
+    <div class="mt-auto border-top pt-3">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="fw-semibold">Total:</span>
+        <span class="cart-total fw-bold fs-5" id="cartTotal">₹30,791.20</span>
+      </div>
+      <a href="seven.html" class="btn btn-dark w-100 fw-bold py-3 rounded-0">PROCEED TO CHECKOUT</a>
+      <button class="btn btn-link w-100 text-dark text-decoration-none mt-2" data-bs-dismiss="offcanvas">Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
